@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSTINTO FEROZ | Official Brand Guidelines</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --red: #FF0000;
+            --black: #000000;
+            --dark-gray: #0A0A0A;
+            --card-bg: #111111;
+            --border: rgba(255, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        
+        body {
+            background-color: var(--black);
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 10% 10%, rgba(255, 0, 0, 0.08) 0%, transparent 40%), radial-gradient(circle at 90% 90%, rgba(255, 0, 0, 0.05) 0%, transparent 40%);
+            z-index: -1;
+        }
+
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 6%; z-index: 1000;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo { height: 45px; image-rendering: -webkit-optimize-contrast; }
+        .nav-status { font-family: 'Unbounded'; font-size: 0.65rem; color: var(--red); letter-spacing: 3px; }
+
+        .hero {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 8%;
+        }
+
+        .hero-title {
+            font-family: 'Unbounded';
+            font-size: clamp(3.5rem, 10vw, 8rem);
+            line-height: 0.9;
+            text-transform: uppercase;
+            letter-spacing: -3px;
+        }
+
+        .hero-title span {
+            display: block;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+        }
+
+        .main-content { padding: 0 8% 100px; }
+        .section { margin-top: 150px; }
+
+        .header-group {
+            display: flex;
+            align-items: flex-end;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .section-num { font-family: 'Unbounded'; font-size: 3rem; color: var(--red); opacity: 0.5; }
+        .section-title { font-family: 'Unbounded'; font-size: 2.2rem; text-transform: uppercase; }
+
+        .text-block {
+            max-width: 850px;
+            font-size: 1.15rem;
+            color: #AAA;
+            margin-bottom: 50px;
+            border-left: 2px solid var(--red);
+            padding-left: 30px;
+        }
+
+        .asset-card {
+            background: var(--card-bg);
+            border: 1px solid #222;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .preview-box {
+            height: 450px;
+            background: #050505;
+            display: flex; align-items: center; justify-content: center;
+            padding: 50px;
+        }
+
+        .preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .card-info {
+            padding: 25px 35px;
+            display: flex; justify-content: space-between; align-items: center;
+            background: #0E0E0E;
+        }
+
+        .download-link { color: var(--red); text-decoration: none; font-weight: 800; font-size: 0.75rem; text-transform: uppercase; border-bottom: 2px solid var(--red); }
+
+        .color-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background: var(--card-bg);
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .panel-logo {
+            background: #000;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            padding: 40px;
+        }
+
+        .panel-logo img { max-width: 100%; height: auto; max-height: 120px; }
+
+        .panel-colors {
+            display: grid;
+            grid-template-rows: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .color-strip {
+            display: flex;
+            align-items: center;
+            padding: 0 25px;
+            border-radius: 8px;
+            font-family: 'Unbounded';
+            font-size: 0.8rem;
+        }
+
+        .color-strip span { flex: 1; }
+
+        .spacing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .diagram-box {
+            height: 380px;
+            background: #050505;
+            display: flex; align-items: center; justify-content: center;
+            padding: 20px;
+        }
+
+        .diagram-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .gif-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .gif-box {
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #222;
+        }
+
+        .gif-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .error-table-container {
+            margin-top: 40px;
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid #222;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: #1a1a1a;
+            color: var(--red);
+            font-family: 'Unbounded';
+            font-size: 0.75rem;
+            padding: 20px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #222;
+            font-size: 0.9rem;
+            vertical-align: top;
+            color: #ccc;
+        }
+
+        td b { color: #fff; display: block; margin-bottom: 5px; font-size: 1rem; }
+        td span { color: var(--red); font-weight: 800; font-size: 0.65rem; text-transform: uppercase; display: block; margin-bottom: 4px; }
+
+        .footer-note {
+            max-width: 100%;
+            font-size: 1rem;
+            color: #DDD;
+            margin-top: 30px;
+            line-height: 1.7;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border-left: 4px solid var(--red);
+        }
+
+        footer { padding: 100px 8% 50px; text-align: center; border-top: 1px solid #111; }
+
+        @media (max-width: 1024px) {
+            .color-panel, .spacing-grid, .gif-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <nav>
+        <img src="Instinto Feroz/lobo2.png" alt="Instinto Logo" class="nav-logo">
+        <div class="nav-status">IDENTITY SYSTEM v1.0</div>
+    </nav>
+
+    <header class="hero">
+        <h1 class="hero-title">Instinto<br><span>Feroz</span></h1>
+    </header>
+
+    <main class="main-content">
+        
+        <section class="section">
+            <div class="header-group">
+                <span class="section-num">01</span>
+                <h2 class="section-title">Símbolo Lobo</h2>
+            </div>
+            <div class="text-block">
+                En mercados de alto rendimiento, lideramos con el símbolo del Lobo. Siempre aparece en su combinación de colores característica para garantizar un reconocimiento inmediato y autoritario.
+            </div>
+            <div class="asset-card">
+                <div class="preview-box"><img src="Instinto Feroz/lobo2.png" alt="Lobo Master"></div>
+                <div class="card-info"><h3>Master Icon Identity</h3><a href="Instinto Feroz/lobo2.png" download class="download-link">Descargar PNG</a></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="header-group">
+                <span class="section-num">02</span>
+                <h2 class="section-title">Marca denominativa</h2>
+            </div>
+            <div class="text-block">
+                Garantizamos el reconocimiento en mercados con poca notoriedad o cuando la producción limita el uso del color.
+            </div>
+            <div class="asset-card">
+                <div class="preview-box"><img src="Instinto Feroz/instinto.png" alt="Marca Denominativa"></div>
+                <div class="card-info"><h3>Wordmark Logotype</h3><a href="Instinto Feroz/instinto.png" download class="download-link">Descargar Assets</a></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="header-group">
+                <span class="section-num">03</span>
+                <h2 class="section-title">Color</h2>
+            </div>
+            <div class="color-panel">
+                <div class="panel-logo"><img src="Instinto Feroz/lobo2.png" alt="Lobo Color Reference"></div>
+                <div class="panel-colors">
+                    <div class="color-strip" style="background: var(--red);"><span>ROJO FEROZ</span><b>#FF0000</b></div>
+                    <div class="color-strip" style="background: #000; border: 1px solid #333;"><span>NEGRO ABSOLUTO</span><b>#000000</b></div>
+                    <div class="color-strip" style="background: #FFF; color: #000;"><span>BLANCO PURO</span><b>#FFFFFF</b></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="header-group">
+                <span class="section-num">04</span>
+                <h2 class="section-title">Espacio libre</h2>
+            </div>
+            <div class="spacing-grid">
+                <div class="asset-card">
+                    <div class="diagram-box" style="border: 1px dashed var(--red);"><img src="Instinto Feroz/diagrama.png" alt="Diagrama Icon"></div>
+                    <div class="card-info"><h3>Clearance: Icon</h3></div>
+                </div>
+                <div class="asset-card">
+                    <div class="diagram-box" style="border: 1px dashed var(--red);"><img src="Instinto Feroz/diagrama2.png" alt="Diagrama Wordmark"></div>
+                    <div class="card-info"><h3>Clearance: Wordmark</h3></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="header-group">
+                <span class="section-num">05</span>
+                <h2 class="section-title">En contexto</h2>
+            </div>
+            <div class="gif-container">
+                <div class="gif-box"><img src="Instinto Feroz/diseño.gif" alt="Aplicación 1"></div>
+                <div class="gif-box"><img src="Instinto Feroz/diseño2.gif" alt="Aplicación 2"></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="header-group">
+                <span class="section-num">06</span>
+                <h2 class="section-title">Marcas de uso especial</h2>
+            </div>
+            <div class="spacing-grid">
+                <div class="asset-card">
+                    <div class="preview-box"><img src="Instinto Feroz/instinto4.png" alt="Especial Instinto"></div>
+                    <div class="card-info"><h3>Special Wordmark v4</h3><a href="Instinto Feroz/instinto4.png" download class="download-link">Descargar</a></div>
+                </div>
+                <div class="asset-card">
+                    <div class="preview-box"><img src="Instinto Feroz/lobo4.png" alt="Especial Lobo"></div>
+                    <div class="card-info"><h3>Technical Symbol v4</h3><a href="Instinto Feroz/lobo4.png" download class="download-link">Descargar</a></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="header-group">
+                <span class="section-num">07</span>
+                <h2 class="section-title">Marca compartida</h2>
+            </div>
+            <div class="text-block">
+                El elemento de diseño que separa las dos marcas es flexible, pero nuestro estándar es el Rojo Feroz.
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="header-group">
+                <span class="section-num">08</span>
+                <h2 class="section-title">Cosas que debes evitar</h2>
+            </div>
+            
+            <div class="text-block">
+                <strong>Manual de Uso: Instinto Feroz</strong><br>
+                Para que una marca tenga fuerza, debe verse siempre igual. Aquí te explico cada punto de la guía para que sepas cómo aplicarlo en el futuro.
+            </div>
+
+            <div class="asset-card" style="margin-bottom: 40px;">
+                <div class="preview-box">
+                    <img src="Instinto Feroz/mal.png" alt="Usos Incorrectos">
+                </div>
+                <div class="card-info">
+                    <h3>Visualización de Errores</h3>
+                    <span style="color: #555; font-size: 0.7rem; font-weight: 800;">PROHIBIDO</span>
+                </div>
+            </div>
+
+            <div class="error-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Error Visual</th>
+                            <th>Explicación</th>
+                            <th>¿Por qué es malo?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span>Colores</span><b>No cambies los colores</b></td>
+                            <td>Evita usar tonos azules, morados o de otro tipo que no sean los originales.</td>
+                            <td>Pierdes la asociación emocional con el "peligro" y la "pasión" del rojo.</td>
+                        </tr>
+                        <tr>
+                            <td><span>Geometría</span><b>No distorsiones la forma</b></td>
+                            <td>No estires el logo vertical u horizontalmente.</td>
+                            <td>Hace que el diseño se vea de baja calidad o "amateur".</td>
+                        </tr>
+                        <tr>
+                            <td><span>Identidad</span><b>No alteres los gráficos</b></td>
+                            <td>No reemplaces la ilustración por fotos reales de lobos u otros estilos.</td>
+                            <td>El estilo "Gaming/Esports" es tu identidad. No la mezcles con realismo.</td>
+                        </tr>
+                        <tr>
+                            <td><span>Efectos</span><b>No añadas efectos</b></td>
+                            <td>Evita filtros de fuego real, brillos excesivos o texturas 3D externas.</td>
+                            <td>El diseño original ya es complejo; añadirle más lo hace difícil de leer.</td>
+                        </tr>
+                        <tr>
+                            <td><span>Fuente</span><b>No modifiques la fuente</b></td>
+                            <td>No uses tipografías clásicas (como Serif o Times New Roman).</td>
+                            <td>Rompe la estética agresiva y moderna del logo.</td>
+                        </tr>
+                        <tr>
+                            <td><span>Composición</span><b>No reubiques el texto</b></td>
+                            <td>No pongas las palabras arriba o a los lados de forma desordenada.</td>
+                            <td>Cambia la "mancha" visual del logo y confunde al ojo.</td>
+                        </tr>
+                        <tr>
+                            <td><span>Visibilidad</span><b>No uses fondos saturados</b></td>
+                            <td>No pongas el logo sobre patrones coloridos o dibujos complejos.</td>
+                            <td>El logo se "pierde" y deja de ser el protagonista.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="footer-note">
+                <strong>Consejo Pro:</strong> Si necesitas que el logo resalte en un lugar donde hay muchos colores, la mejor solución no es cambiar el logo, sino colocarlo dentro de un recuadro negro sólido o usar una versión en blanco y negro puro.
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p style="font-size: 0.65rem; color: #555; letter-spacing: 2px;">COPYRIGHT &copy; 2026 INSTINTO FEROZ. TODOS LOS DERECHOS RESERVADOS.</p>
+    </footer>
+
+</body>
+</html>
